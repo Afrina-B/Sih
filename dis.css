@@ -1,0 +1,137 @@
+/* Base styling */
+body {
+  font-family: 'Segoe UI', sans-serif;
+  background: linear-gradient(to right, #f3e8ff, #e9d8ff);
+  margin: 0;
+  padding: 0;
+}
+
+/* Navigation bar */
+.navbar {
+  background-color: #b57edc;
+  padding: 15px 30px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: white;
+  box-shadow: 0 2px 8px rgba(150, 100, 200, 0.3);
+}
+
+.navbar h3 {
+  margin: 0;
+  font-size: 20px;
+}
+
+.navbar ul {
+  list-style: none;
+  display: flex;
+  gap: 20px;
+  margin: 0;
+  padding: 0;
+}
+
+.navbar a {
+  color: white;
+  text-decoration: none;
+  font-weight: bold;
+  transition: color 0.3s ease;
+}
+
+.navbar a.active,
+.navbar a:hover {
+  text-decoration: underline;
+  color: #f0e6ff;
+}
+
+/* Main container */
+.disaster-container {
+  max-width: 900px;
+  margin: 40px auto;
+  background: #ffffff;
+  padding: 40px;
+  border-radius: 16px;
+  box-shadow: 0 0 25px rgba(150, 100, 200, 0.2);
+}
+
+/* Headings */
+h1 {
+  color: #6a0dad;
+  font-size: 32px;
+  margin-bottom: 10px;
+  border-bottom: 2px solid #b57edc;
+  padding-bottom: 8px;
+}
+
+h2 {
+  color: #a05ccf;
+  font-size: 24px;
+  margin-bottom: 20px;
+}
+
+/* Paragraph */
+p {
+  font-size: 17px;
+  color: #4b3b5f;
+  line-height: 1.7;
+}
+
+/* Table styling */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 25px;
+  font-size: 16px;
+}
+
+th, td {
+  border: 1px solid #d3bdf0;
+  padding: 14px;
+  text-align: left;
+}
+
+th {
+  background-color: #b57edc;
+  color: white;
+  font-weight: bold;
+}
+
+td {
+  background-color: #f9f5ff;
+  color: #4b3b5f;
+}
+
+tr:hover td {
+  background-color: #ede3ff;
+}
+
+/* Source link */
+.source {
+  margin-top: 30px;
+  font-size: 15px;
+  color: #6a0dad;
+}
+
+a {
+  color: #8b0000;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+/* Responsive design */
+@media (max-width: 600px) {
+  .navbar ul {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .disaster-container {
+    padding: 20px;
+  }
+
+  table, th, td {
+    font-size: 14px;
+  }
+}

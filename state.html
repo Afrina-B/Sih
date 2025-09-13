@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Select State - Disaster Info</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(to right, #f3e8ff, #e9d8ff);
+      margin: 0;
+      padding: 0;
+    }
+    .container {
+      max-width: 600px;
+      margin: 80px auto;
+      background: #fff;
+      padding: 30px;
+      border-radius: 16px;
+      box-shadow: 0 0 25px rgba(150, 100, 200, 0.2);
+      text-align: center;
+    }
+    h1 {
+      color: #6a0dad;
+      margin-bottom: 20px;
+    }
+    select {
+      width: 100%;
+      padding: 12px;
+      font-size: 16px;
+      border-radius: 8px;
+      border: 1px solid #d3bdf0;
+      background-color: #f9f5ff;
+      margin-bottom: 20px;
+    }
+    button {
+      padding: 12px 20px;
+      background-color: #b57edc;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #a05ccf;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>🗺️ Select Your State</h1>
+    <select id="stateSelector">
+      <option value="">Choose a state</option>
+      <option value="tamilnadu.html">Tamil Nadu</option>
+      <option value="kerala.html">Kerala</option>
+      <option value="karnataka.html">Karnataka</option>
+    </select>
+    <button onclick="goToState()">View Disaster Info</button>
+  </div>
+
+  <script>
+    function goToState() {
+      const statePage = document.getElementById("stateSelector").value;
+      if (statePage) {
+        window.location.href = statePage;
+      } else {
+        alert("Please select a state.");
+      }
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign In - Disaster Management Portal</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(to right, #f3e8ff, #e9d8ff);
+      margin: 0;
+      padding: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .signin-container {
+      background-color: #ffffff;
+      padding: 40px;
+      border-radius: 16px;
+      box-shadow: 0 0 25px rgba(150, 100, 200, 0.2);
+      width: 100%;
+      max-width: 400px;
+      text-align: center;
+    }
+
+    .portal-title {
+      font-size: 22px;
+      color: #6a0dad;
+      margin-bottom: 10px;
+      font-weight: bold;
+    }
+
+    h1 {
+      color: #6a0dad;
+      margin-bottom: 30px;
+      font-size: 28px;
+    }
+
+    select,
+    input[type="text"],
+    input[type="password"] {
+      width: 100%;
+      padding: 12px;
+      margin: 10px 0;
+      border: 1px solid #d3bdf0;
+      border-radius: 8px;
+      background-color: #f9f5ff;
+      font-size: 16px;
+    }
+
+    button {
+      width: 100%;
+      padding: 12px;
+      background-color: #b57edc;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+
+    button:hover {
+      background-color: #a05ccf;
+    }
+
+    .error {
+      color: #8b0000;
+      margin-top: 10px;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+  <div class="signin-container">
+    <div class="portal-title">🌐 Disaster Management Portal</div>
+    <h1>🔐 Sign In</h1>
+    <form id="loginForm">
+      <select id="role" required>
+        <option value="">Select Role</option>
+        <option value="admin">Admin</option>
+        <option value="victim">Victim</option>
+        <option value="volunteer">Volunteer</option>
+        <option value="afrina">Afrina</option>
+      </select>
+      <input type="text" id="username" placeholder="Username" required />
+      <input type="password" id="password" placeholder="Password" required />
+      <button type="submit">Sign In</button>
+      <div class="error" id="errorMsg"></div>
+    </form>
+  </div>
+
+  <script>
+    document.getElementById("loginForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+      const role = document.getElementById("role").value.toLowerCase();
+      const username = document.getElementById("username").value.toLowerCase();
+      const password = document.getElementById("password").value;
+
+      const validUsers = ["admin", "victim", "volunteer", "afrina"];
+
+      if (validUsers.includes(role) && role === username && password === "1234") {
+        window.location.href = "disaster.html";
+      } else {
+        document.getElementById("errorMsg").textContent = "Invalid credentials or role mismatch.";
+      }
+    });
+  </script>
+</body>
+</html>
